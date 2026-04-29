@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Luxury portfolio design system — obsidian, champagne gold, warm beige */
+
+@layer base {
+  :root {
+    --background: 30 12% 6%;
+    --foreground: 36 30% 92%;
+
+    --card: 30 10% 8%;
+    --card-foreground: 36 30% 92%;
+
+    --popover: 30 10% 8%;
+    --popover-foreground: 36 30% 92%;
+
+    --primary: 38 55% 65%;
+    --primary-foreground: 30 15% 8%;
+
+    --secondary: 30 8% 14%;
+    --secondary-foreground: 36 30% 92%;
+
+    --muted: 30 8% 12%;
+    --muted-foreground: 36 12% 62%;
+
+    --accent: 38 55% 65%;
+    --accent-foreground: 30 15% 8%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 36 30% 92%;
+
+    --border: 36 15% 18%;
+    --input: 36 15% 18%;
+    --ring: 38 55% 65%;
+
+    --gold: 38 55% 65%;
+    --gold-soft: 38 40% 78%;
+    --gold-deep: 36 45% 45%;
+    --beige: 36 25% 85%;
+    --obsidian: 30 12% 5%;
+    --obsidian-soft: 30 10% 10%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(38 55% 65%), hsl(38 40% 78%));
+    --gradient-fade: linear-gradient(180deg, hsl(30 12% 6% / 0), hsl(30 12% 6% / 0.95));
+    --gradient-hero: linear-gradient(180deg, hsl(30 12% 5% / 0.4) 0%, hsl(30 12% 5% / 0.65) 60%, hsl(30 12% 5%) 100%);
+    --gradient-radial: radial-gradient(ellipse at center, hsl(38 55% 65% / 0.08), transparent 70%);
+
+    --shadow-luxe: 0 30px 80px -20px hsl(30 50% 5% / 0.6);
+    --shadow-gold: 0 10px 40px -10px hsl(38 55% 65% / 0.25);
+
+    --transition-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+  h1, h2, h3, h4, h5, .font-display {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  ::selection { background: hsl(var(--gold) / 0.3); color: hsl(var(--foreground)); }
+}
+
+@layer utilities {
+  .text-gold { color: hsl(var(--gold)); }
+  .text-beige { color: hsl(var(--beige)); }
+  .bg-obsidian { background: hsl(var(--obsidian)); }
+  .bg-obsidian-soft { background: hsl(var(--obsidian-soft)); }
+  .bg-gold-gradient { background: var(--gradient-gold); }
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-radial { background: var(--gradient-radial); }
+  .shadow-luxe { box-shadow: var(--shadow-luxe); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .tracking-luxe { letter-spacing: 0.35em; }
+  .tracking-wider-luxe { letter-spacing: 0.5em; }
+  .hairline { height: 1px; background: hsl(var(--gold) / 0.4); }
+}
